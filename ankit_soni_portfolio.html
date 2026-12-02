@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ankit Soni — Computer Science student and aspiring software developer.">
+  <meta name="theme-color" content="#090d12">
+  <title>Ankit Soni | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #090d12;
+      --panel: #101720;
+      --panel-2: #0c131b;
+      --line: #223140;
+      --text: #e8eef5;
+      --muted: #91a0af;
+      --green: #8be28b;
+      --cyan: #70d6e8;
+      --amber: #e8bd78;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background:
+        radial-gradient(circle at 80% 0%, rgba(112,214,232,.08), transparent 28rem),
+        radial-gradient(circle at 0% 35%, rgba(139,226,139,.045), transparent 25rem), var(--bg);
+      color: var(--text); font-family: var(--sans); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--green); }
+    .shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      height: 74px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(145,160,175,.15);
+    }
+    .brand { font: 700 15px var(--mono); letter-spacing: -.04em; }
+    .brand span { color: var(--green); }
+    .nav { display: flex; gap: 26px; color: var(--muted); font: 12px var(--mono); }
+    .nav a:hover { color: var(--green); }
+    .hero { padding: 104px 0 78px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 54px; align-items: center; }
+    .eyebrow { color: var(--green); font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 18px 0 12px; font-size: clamp(42px, 7vw, 76px); line-height: 1.04; letter-spacing: -.065em; }
+    h1 .name-accent { color: var(--green); }
+    .role { font: 15px var(--mono); color: var(--cyan); margin: 0 0 22px; }
+    .intro { color: #aebbc8; max-width: 610px; font-size: 16px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { border: 1px solid var(--line); padding: 11px 16px; border-radius: 6px; font: 12px var(--mono); transition: .2s; }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #081009; font-weight: 700; }
+    .btn:hover { transform: translateY(-2px); border-color: var(--green); }
+    .terminal {
+      border: 1px solid #2b3c4c; border-radius: 10px; overflow: hidden;
+      background: rgba(12,19,27,.92); box-shadow: 0 24px 80px rgba(0,0,0,.28);
+      transform: rotate(1deg);
+    }
+    .term-head { display: flex; align-items: center; gap: 7px; padding: 13px 15px; border-bottom: 1px solid var(--line); color: var(--muted); font: 11px var(--mono); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #52616d; }
+    .term-title { margin-left: auto; }
+    .term-body { padding: 22px; font: 12px/2 var(--mono); color: #bdc9d4; }
+    .prompt { color: var(--green); }
+    .term-key { color: var(--cyan); }
+    .term-value { color: var(--amber); }
+    .cursor { display: inline-block; width: 7px; height: 14px; background: var(--green); vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .meta-row { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 25px; color: var(--muted); font: 11px var(--mono); }
+    .meta-row span::before { content: "•"; color: var(--green); margin-right: 8px; }
+    section { padding: 68px 0; border-top: 1px solid rgba(145,160,175,.14); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 30px; }
+    .section-num { color: var(--green); font: 12px var(--mono); }
+    h2 { font-size: 25px; letter-spacing: -.04em; margin: 0; }
+    .section-note { margin-left: auto; color: var(--muted); font: 11px var(--mono); }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 36px; }
+    .about-copy { color: #aebbc8; max-width: 690px; }
+    .about-copy strong { color: var(--text); font-weight: 600; }
+    .info-card, .skill-card, .project-card, .focus-card {
+      background: linear-gradient(145deg, rgba(16,23,32,.95), rgba(12,19,27,.95));
+      border: 1px solid var(--line); border-radius: 8px;
+    }
+    .info-card { padding: 20px; }
+    .info-line { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(145,160,175,.12); font-size: 12px; }
+    .info-line:last-child { border: 0; }
+    .info-line span:first-child { color: var(--muted); font-family: var(--mono); }
+    .info-line span:last-child { text-align: right; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .skill-card { padding: 17px; min-height: 90px; }
+    .skill-card .symbol { color: var(--green); font: 18px var(--mono); }
+    .skill-card h3 { margin: 8px 0 0; font-size: 13px; font-weight: 600; }
+    .skill-card p { color: var(--muted); margin: 2px 0 0; font: 10px var(--mono); }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .project-card { padding: 21px; min-height: 205px; display: flex; flex-direction: column; }
+    .project-top { display: flex; justify-content: space-between; color: var(--green); font: 11px var(--mono); }
+    .project-card h3 { font-size: 17px; margin: 19px 0 8px; letter-spacing: -.02em; }
+    .project-card p { color: var(--muted); font-size: 12px; margin: 0 0 18px; }
+    .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: auto; }
+    .tag { color: var(--cyan); border: 1px solid rgba(112,214,232,.2); border-radius: 4px; padding: 3px 7px; font: 10px var(--mono); }
+    .focus-card { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .focus-card h3 { margin: 0 0 7px; font-size: 15px; }
+    .focus-card p { color: var(--muted); margin: 0; font-size: 13px; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 28px; border: 1px solid rgba(139,226,139,.35); border-radius: 8px; background: rgba(139,226,139,.045); }
+    .contact-box h3 { margin: 0 0 5px; font-size: 19px; }
+    .contact-box p { margin: 0; color: var(--muted); font-size: 13px; }
+    footer { padding: 25px 0 35px; border-top: 1px solid rgba(145,160,175,.14); color: var(--muted); font: 11px var(--mono); display: flex; justify-content: space-between; gap: 15px; }
+    .socials { display: flex; gap: 18px; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding: 75px 0 55px; gap: 35px; }
+      .terminal { max-width: 520px; transform: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 170px; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 28px, 1080px); }
+      .topbar { height: 62px; }
+      .nav { gap: 12px; font-size: 10px; }
+      .nav a:nth-child(2) { display: none; }
+      .hero { padding-top: 62px; }
+      .section-note { display: none; }
+      .focus-card { grid-template-columns: 1fr; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#home"><span>as</span> / ankit-soni</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">about</a><a href="#skills">skills</a><a href="#projects">projects</a><a href="#contact">contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" style="border:0">
+        <div>
+          <div class="eyebrow"> // available for learning & collaboration</div>
+          <h1>Hi, I'm<br><span class="name-accent">Ankit Soni.</span></h1>
+          <p class="role">Computer Science Student <span style="color:var(--muted)">|</span> Aspiring Software Developer</p>
+          <p class="intro">I enjoy understanding how things work, solving problems, and turning ideas into useful software. Currently strengthening my fundamentals and building projects across the web and beyond.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">View my work ↗</a>
+            <a class="btn" href="mailto:ankitsoni2149@gmail.com">Get in touch</a>
+          </div>
+          <div class="meta-row"><span>Based in India</span><span>Focused on fundamentals</span><span>Always learning</span></div>
+        </div>
+        <aside class="terminal" aria-label="Terminal profile card">
+          <div class="term-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="term-title">ankit@portfolio: ~</span></div>
+          <div class="term-body">
+            <div><span class="prompt">ankit@dev:~$</span> whoami</div>
+            <div class="term-value">Ankit Soni</div>
+            <div><span class="prompt">ankit@dev:~$</span> cat profile.json</div>
+            <div>{</div>
+            <div>&nbsp; <span class="term-key">"role"</span>: <span class="term-value">"CSE Student"</span>,</div>
+            <div>&nbsp; <span class="term-key">"interests"</span>: [</div>
+            <div>&nbsp;&nbsp;&nbsp; "software development",</div>
+            <div>&nbsp;&nbsp;&nbsp; "problem solving",</div>
+            <div>&nbsp;&nbsp;&nbsp; "Linux", "game development"</div>
+            <div>&nbsp; ],</div>
+            <div>&nbsp; <span class="term-key">"status"</span>: <span class="term-value">"building & learning"</span></div>
+            <div>}</div>
+            <div><span class="prompt">ankit@dev:~$</span> <span class="cursor"></span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about">
+        <div class="section-head"><span class="section-num">01.</span><h2>About me</h2><span class="section-note">a little context</span></div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I'm a <strong>Computer Science and Engineering student</strong> interested in the craft of building software. I like getting beneath the surface: understanding why a solution works, how systems fit together, and where cleaner approaches are possible.</p>
+            <p>My current interests include <strong>problem solving, web development, Linux, and game development</strong>. I'm working on stronger programming fundamentals while turning what I learn into practical projects.</p>
+            <p>This portfolio is a living record of that process. It will grow as I build, experiment, and get better.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-line"><span>name</span><span>Ankit Soni</span></div>
+            <div class="info-line"><span>education</span><span>B.Tech · CSE</span></div>
+            <div class="info-line"><span>location</span><span>India</span></div>
+            <div class="info-line"><span>interests</span><span>Code · Systems · Games</span></div>
+            <div class="info-line"><span>email</span><span><a href="mailto:ankitsoni2149@gmail.com">Contact me ↗</a></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-head"><span class="section-num">02.</span><h2>Tools & technologies</h2><span class="section-note">currently working with</span></div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="symbol">C++</div><h3>C++</h3><p>Programming fundamentals</p></article>
+          <article class="skill-card"><div class="symbol">01</div><h3>HTML</h3><p>Web structure</p></article>
+          <article class="skill-card"><div class="symbol">{ }</div><h3>CSS</h3><p>Layout & styling</p></article>
+          <article class="skill-card"><div class="symbol">JS</div><h3>JavaScript</h3><p>Web interactivity</p></article>
+          <article class="skill-card"><div class="symbol">Py</div><h3>Python</h3><p>Programming</p></article>
+          <article class="skill-card"><div class="symbol">git</div><h3>Git</h3><p>Version control</p></article>
+          <article class="skill-card"><div class="symbol">$_</div><h3>Linux</h3><p>Command line & environment</p></article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-head"><span class="section-num">03.</span><h2>Selected projects</h2><span class="section-note">learning by building</span></div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top"><span>01 / WEB</span><span>↗</span></div>
+            <h3>Personal Portfolio</h3>
+            <p>A personal website to introduce myself, organize my skills, and present my work in one place.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive UI</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span>02 / WEB</span><span>↗</span></div>
+            <h3>Tribute Page</h3>
+            <p>A focused page built to practice semantic HTML, content hierarchy, spacing, and visual presentation.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span>03 / WEB</span><span>↗</span></div>
+            <h3>Product Landing Page</h3>
+            <p>A landing page exercise exploring page sections, navigation, layout, and responsive styling.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Layout</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="now">
+        <div class="section-head"><span class="section-num">04.</span><h2>What I'm focused on</h2><span class="section-note">the next iteration</span></div>
+        <div class="focus-card">
+          <div><h3><span style="color:var(--green);font-family:var(--mono)">→</span> Stronger fundamentals</h3><p>Improving problem-solving ability and writing clearer, more reliable code.</p></div>
+          <div><h3><span style="color:var(--green);font-family:var(--mono)">→</span> Building for the web</h3><p>Practising front-end development through small projects and steady iteration.</p></div>
+          <div><h3><span style="color:var(--green);font-family:var(--mono)">→</span> Exploring systems</h3><p>Learning more about Linux and the tools that make a developer's workflow effective.</p></div>
+          <div><h3><span style="color:var(--green);font-family:var(--mono)">→</span> Game development</h3><p>Exploring how programming, design, and interactive systems come together.</p></div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-head"><span class="section-num">05.</span><h2>Let's connect</h2><span class="section-note">open a conversation</span></div>
+        <div class="contact-box">
+          <div><h3>Have an idea or want to collaborate?</h3><p>I'm always interested in learning from thoughtful people and building useful things.</p></div>
+          <a class="btn primary" href="mailto:ankitsoni2149@gmail.com">ankitsoni2149@gmail.com ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Ankit Soni · Built with HTML & CSS</span>
+      <div class="socials">
+        <a href="https://github.com/ANKITSONI27028" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/ankit-soni-a68924324/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="mailto:ankitsoni2149@gmail.com">Email ↗</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
